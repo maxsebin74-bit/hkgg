@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDIO GHIBLI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,700;0,900;1,900&family=Noto+Sans+KR:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/ogimg.png">
+  <meta property="og:title" content="미야자키 하야오">
+  <meta property="og:descrtprion" content="미야자키 하야오 소개">
+  <meta property="og:image" content="images/favicon.png">
+  <meta property="og:type" content="website">
+
+
+  
+</head>
+<body>
+  <header class="navbar">
+    <a href="#intro" class="logo"><b>スタジオジブリ作品</b><br>STUDIO GHIBLI</a>
+    <nav>
+      <a href="#intro">INTRODUCE</a>
+      <a href="#masterpiece">MASTERPIECE</a>
+      <a href="#video">VIDEO</a>
+    </nav>
+  </header>
+  <section id="intro" class="section">
+    <img class="photo" src="images/miyazaki.jpg" alt="미야자키 하야오">
+    <div class="intro-text">
+      <h1>MIYAZAKI HAYAO<br>1941.01.05</h1>
+      <p>
+        스튜디오 지브리의 공동 설립자이자<br>
+        세계적인 일본 애니메이션 감독·애니메이터·만화가입니다.<br>
+        기획, 스토리보드, 연출, 작화 등 제작 전반을 직접 챙기는 장인 정신과<br>
+        깊이 있는 메시지로 대중과 평단의 사랑을 받아왔습니다
+      </p>
+      <img class="sign" src="images/signature.png" alt="사인">
+    </div>
+  </section>
+  <section id="masterpiece" class="section masterpiece">
+    <h2 class="title">MASTERPIECE</h2>
+    <div class="slide-wrap">
+      <div class="slide-track" id="track">
+        <div class="card"><img src="images/howl.jpg" alt="하울의 움직이는 성"><p>하울의 움직이는 성<br>Howl's Moving Castle</p></div>
+        <div class="card"><img src="images/totoro.jpg" alt="이웃집 토토로"><p>이웃집 토토로<br>My Neighbor Totoro</p></div>
+        <div class="card"><img src="images/ponyo.jpg" alt="벼랑 위의 포뇨"><p>벼랑 위의 포뇨<br>Ponyo</p></div>
+        <div class="card"><img src="images/kiki.jpg" alt="마녀 배달부 키키"><p>마녀 배달부 키키<br>Kiki's Delivery Service</p></div>
+        <div class="card"><img src="images/mononoke.jpg" alt="모노노케 히메"><p>모노노케 히메<br>Princess Mononoke</p></div>
+        <div class="card"><img src="images/laputa.jpg" alt="천공의 성 라퓨타"><p>천공의 성 라퓨타<br>Castle in the Sky</p></div>
+        <div class="card"><img src="images/spirited.jpg" alt="센과 치히로의 행방불명"><p>센과 치히로의 행방불명<br>Spirited Away</p></div>
+        <div class="card"><img src="images/cagliostro.jpg" alt="칼리오스트로의 성"><p>칼리오스트로의 성<br>The Castle of Cagliostro</p></div>
+        <div class="card"><img src="images/catreturns.jpg" alt="고양이의 보은"><p>고양이의 보은<br>The Cat Returns</p></div>
+        <div class="card"><img src="images/boy.jpg" alt="그대들은 어떻게 살 것인가"><p>그대들은 어떻게 살 것인가<br>The Boy and the Heron</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="video" class="section video">
+    <div class="bg-text">
+      <div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div>
+      <div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div>
+      <div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div><div class="bg-row"></div>
+    </div>
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="videos/background.mp4" type="video/mp4" onerror="this.parentNode.style.display='none'">
+    </video>
+    <h2 class="title">VIDEO</h2>
+    <div class="thumb" onclick="openVideo()"><img src="images/thumbnail.jpg" alt="미야자키 하야오 영상"></div>
+  </section>
+  <div class="modal" id="modal" onclick="closeVideo()">
+    <button class="close">✕</button>
+    <iframe id="player" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+  <script>
+    const track = document.getElementById('track');
+    const modal = document.getElementById('modal');
+    const player = document.getElementById('player');
+    const videoUrl = 'https://youtu.be/M4sjtBctnV8';
+    track.innerHTML = track.innerHTML + track.innerHTML;
+    function openVideo() {
+      player.src = videoUrl + '?autoplay=1';
+      modal.style.display = 'flex';
+    }
+    function closeVideo() {
+      player.src = '';
+      modal.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

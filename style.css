@@ -1,0 +1,41 @@
+html { font-size: 1.111vw; scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { padding-top: 6.25rem; background: #333; color: #fff; font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden; }
+a { color: #fff; text-decoration: none; }
+.navbar { position: fixed; top: 0; left: 0; width: 100%; height: 6.25rem; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #777, #222); z-index: 100; }
+.logo { font-size: 1.1rem; line-height: 1.2; }
+.logo b { font-size: 1.4rem; }
+.navbar nav a { font: 700 1.4rem 'Poppins', sans-serif; margin-left: 3.5rem; }
+.navbar nav a:hover { color: #ffe600; }
+.section { position: relative; height: 50rem; overflow: hidden; scroll-margin-top: 6.25rem; }
+.title { position: relative; font: italic 900 3.8rem/1 'Poppins', sans-serif; color: #000; -webkit-text-stroke: 0.2rem #fff; paint-order: stroke fill; text-align: center; }
+.photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.intro-text { position: absolute; left: 56.5rem; top: 6.9rem; width: 30rem; }
+.intro-text h1 { font: italic 900 3rem/1.75 'Poppins', sans-serif; }
+.intro-text p { margin-top: 0.3rem; font-size: 0.875rem; font-weight: 300; line-height: 1.4; color: #ccc; }
+.sign { display: block; width: 22rem; margin-top: 4.8rem; clip-path: inset(0 100% 0 0); animation: write 3s ease-in-out 0.5s forwards; }  /* 사인이 써지는 효과 */
+@keyframes write { to { clip-path: inset(0); } }
+.masterpiece { background: linear-gradient(#3a3a3a, #222); }
+.masterpiece .title { margin-top: 4.4rem; }
+.slide-wrap { margin-top: 4.5rem; width: 100%; overflow: hidden; }
+.slide-track { display: flex; width: max-content; animation: slide 60s linear infinite; }  /* 숫자를 줄이면 빨라져요 */
+.slide-wrap:hover .slide-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.card { width: 18.2rem; margin-right: 2.5rem; text-align: center; flex-shrink: 0; }
+.card img { width: 100%; height: 25.9rem; object-fit: cover; display: block; }
+.card p { margin-top: 0.9rem; font-size: 1.25rem; font-weight: 700; line-height: 1.7; }
+.video { background: linear-gradient(#444, #222); }
+.video .title { margin-top: 2.5rem; }
+.bg-text { position: absolute; top: -100%; left: -100%; width: 300%; height: 300%; transform: rotate(-35deg); display: flex; flex-direction: column; justify-content: center; }
+.bg-row { width: max-content; white-space: pre; font: 900 7.8rem/0.9 'Poppins', sans-serif; color: transparent; -webkit-text-stroke: 0.125rem #fff; animation: move 120s linear infinite; }  /* 숫자를 키우면 더 느려져요 */
+.bg-row::before { content: 'STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI STUDIO GHIBLI '; }
+.bg-row:nth-child(even) { color: #fff; animation-direction: reverse; }
+@keyframes move { to { transform: translateX(-50%); } }
+.bg-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb { position: relative; margin: 6.2rem auto 0; width: 45.6rem; height: 25rem; border: 0.5rem solid #111; border-radius: 1.25rem; overflow: hidden; cursor: pointer; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb::after { content: '▶'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 5.5rem; height: 5.5rem; line-height: 5.5rem; text-align: center; font-size: 2.2rem; border-radius: 50%; background: rgba(0, 0, 0, 0.6); }
+.thumb:hover::after { background: #ffe600; color: #000; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 200; justify-content: center; align-items: center; }
+.modal iframe { width: 80vw; max-width: 1000px; aspect-ratio: 16 / 9; border: none; }
+.close { position: absolute; top: 30px; right: 40px; font-size: 40px; color: #fff; background: none; border: none; cursor: pointer; }
